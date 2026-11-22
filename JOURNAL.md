@@ -42,3 +42,11 @@ Append-only. One dated entry per change; a changed mind is a new entry that mark
 - `pnpm-workspace.yaml` allow-lists esbuild builds (`onlyBuiltDependencies`) and `pnpm approve-builds esbuild` was run — pnpm 12 blocks esbuild's postinstall by default.
 - Added explicit `"types": ["node"]` to the db tsconfig — TS 6.0 did not auto-discover `@types/node` from the package-local node_modules.
 - Migration generated at `drizzle/0000_strong_karma.sql`. Gates: test exit 0, `pnpm turbo run check-types` exit 0, `pnpm db:seed` exit 0 ("Seeded 9 tasks", `data/wall.db` created).
+
+## 2026-11-22 — Task 4 Hono contract
+
+- RED first: `apps/api/src/app.test.ts` failed with `Cannot find module './app'` (exit 1); implementing `createApp(repo)` made it GREEN (4/4 tests, exit 0).
+- `createApp(repo)` takes an injected `ApiRepo` so tests use a fake and never touch the real DB; `src/index.ts` binds the real `@wall/db` repo and exports `app` — that one app is mounted by Next via `@hono/vercel` and served standalone by `@hono/node-server`.
+- Contract: `GET /tasks` (200, JSON list), `POST /tasks` (201, rejects empty text with 400), `PATCH /tasks/:id` (200 for status/text update, 404 for unknown id). Uses Web-standard `Request`/`Response` only.
+- `@hono/vercel` is current; `hono/vercel` is deprecated for removal in Hono v5 (Context7 confirmed). Next mount lands in Task 5.
+- Smoke gate: `curl localhost:8787/tasks` → HTTP 200, 9 tasks, kinds `[None, image, video, link, pdf, None, image, None, None]`. `pnpm turbo run check-types` exit 0 across 3 packages.
