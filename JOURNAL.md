@@ -33,3 +33,12 @@ Append-only. One dated entry per change; a changed mind is a new entry that mark
 - Ported all v1 light tokens verbatim: 10 colours, 5 space steps, 4 radii, 4 type sizes (as font steps 1–4). Tokens are the only colour source; no hex lives in components.
 - Light theme also carries Tamagui's standard `background`/`color`/`borderColor`/`shadowColor` keys so core components resolve without extra overrides.
 - Config-only change: no behavioural test, gate is `pnpm turbo run check-types` exit 0. Peer warnings from Tamagui are non-blocking.
+
+## 2026-11-22 — Task 3 data layer
+
+- RED first: `packages/db/src/repository.test.ts` failed with `Cannot find module './repository'` (exit 1), then the schema/client/repository/seed implementation made it GREEN (4/4 tests, exit 0).
+- Ported v1's nine seed tasks verbatim (all four media kinds, all four statuses, VIDEO is the CC0 flower.mp4). Pure `shuffle`/`dayKey`/`isToday` live in `domain.ts`, exported at `@wall/db/domain` so client bundles never pull the server client.
+- Deviation: dropped the `server-only` import from the client. `server-only@0.0.1`'s default export throws in plain Node, which would break the standalone Hono API and tsx seed script. Isolation is enforced at the package-export boundary instead (`@wall/db/domain` for browsers, `@wall/db` for servers).
+- `pnpm-workspace.yaml` allow-lists esbuild builds (`onlyBuiltDependencies`) and `pnpm approve-builds esbuild` was run — pnpm 12 blocks esbuild's postinstall by default.
+- Added explicit `"types": ["node"]` to the db tsconfig — TS 6.0 did not auto-discover `@types/node` from the package-local node_modules.
+- Migration generated at `drizzle/0000_strong_karma.sql`. Gates: test exit 0, `pnpm turbo run check-types` exit 0, `pnpm db:seed` exit 0 ("Seeded 9 tasks", `data/wall.db` created).
