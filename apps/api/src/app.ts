@@ -21,8 +21,9 @@ const json = (body: unknown, status: 200 | 201 | 400 | 404) =>
     headers: { 'content-type': 'application/json' },
   })
 
-export function createApp(repo: ApiRepo) {
-  const app = new Hono()
+export function createApp(repo: ApiRepo, basePath = '') {
+  // Hono only prefixes routes registered after basePath is set at construction.
+  const app = new Hono().basePath(basePath)
 
   app.get('/tasks', async () => json(await repo.list(), 200))
 

@@ -50,3 +50,14 @@ Append-only. One dated entry per change; a changed mind is a new entry that mark
 - Contract: `GET /tasks` (200, JSON list), `POST /tasks` (201, rejects empty text with 400), `PATCH /tasks/:id` (200 for status/text update, 404 for unknown id). Uses Web-standard `Request`/`Response` only.
 - `@hono/vercel` is current; `hono/vercel` is deprecated for removal in Hono v5 (Context7 confirmed). Next mount lands in Task 5.
 - Smoke gate: `curl localhost:8787/tasks` → HTTP 200, 9 tasks, kinds `[None, image, video, link, pdf, None, image, None, None]`. `pnpm turbo run check-types` exit 0 across 3 packages.
+
+## 2026-11-22 — Task 5 Next.js shell and Hono mount
+
+- Added `apps/next`: Next 15.5.29, React 19.3, runtime-only Tamagui (`TamaguiProvider defaultTheme="light"`), UnoCSS PostCSS scoped to page chrome, `react-native` → `react-native-web` webpack alias, RNW stylesheet injected through `useServerInsertedHTML`. No Tamagui compiler plugin — runtime-only avoids the optimizer risk at this stage.
+- UnoCSS through Next needs a CJS shim: Next loads `postcss.config.cjs` with `require()`, but `@unocss/postcss` is ESM exporting a default function. `postcss-unocss.cjs` unwraps `.default`; an ESM config or plugin array fails Next's plugin-shape check.
+- `libsql` resolves its native binding with a computed `require`, so webpack tried to bundle `.node`/README files. `serverExternalPackages` alone was insufficient — explicit server externals for `@libsql/client`, `libsql`, `@libsql/*` fixed the build.
+- TS 6.0 deprecates `baseUrl`; removed from the Next tsconfig rather than silencing with `ignoreDeprecations`.
+- Hono `basePath` must be set at construction: `createApp(repo, '/api')`. Calling `.basePath('/api')` after routes are registered leaves them unprefixed — proven with a direct Hono request test (`/api/tasks` 404 vs 200).
+- `turbo.json` makes `check-types` depend on `build`: Next regenerates `.next/types` during build and `tsc` includes that glob, so a parallel run gave TS6053 on transient files. Sequential gate is deterministic.
+- Gates: `pnpm --filter @wall/next build` exit 0; runtime `curl /` 200 with page markers, `curl /api/tasks` 200 with 9 tasks and 4 statuses; `pnpm turbo run check-types test build` exit 0, 7/7 tasks, 8 tests.
+- Visual proof deferred until the wall renders in Task 7 — a screenshot of the static shell would be throwaway. Screenshots captured against the real surface at final review.

@@ -15,8 +15,8 @@
 - [x] 2026-11-22 — Task 2: Tamagui tokens in packages/config
 - [x] 2026-11-22 — Task 3: Drizzle schema, libSQL client, seed in packages/db
 - [x] 2026-11-22 — Task 4: Hono API in apps/api with /tasks contract and standalone serve
-- [ ] 2026-11-22 — Checkpoint: Foundation green (install, typecheck, seed, API smoke)
-- [ ] 2026-11-22 — Task 5: Next.js shell with UnoCSS, Tamagui provider, Hono mount
+- [x] 2026-11-22 — Checkpoint: Foundation green (install, typecheck, seed, API smoke)
+- [x] 2026-11-22 — Task 5: Next.js shell with UnoCSS, Tamagui provider, Hono mount
 - [ ] 2026-11-22 — Task 6: live wall from DB via mounted /api/tasks
 - [ ] 2026-11-22 — Task 7: composer, actions, tabs, refresh reshuffle on web
 - [ ] 2026-11-22 — Checkpoint: Web flow green
