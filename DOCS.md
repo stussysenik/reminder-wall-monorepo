@@ -25,3 +25,4 @@
 - [x] 2026-11-22 — Checkpoint: Cross-platform parity (shared UI + shared contract)
 - [x] 2026-11-22 — Task 10: records, final gates, atomic commits
 - [x] 2026-11-22 — Checkpoint: Complete (evidence on disk, ready for owner review)
+- [x] 2026-11-22 — Task 11: curated real-link seed and mediaTarget helper

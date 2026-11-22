@@ -6,6 +6,10 @@ export type Media =
   | { kind: 'link'; url: string; domain: string; title: string; description: string }
   | { kind: 'pdf'; uri: string; title: string; pages: number }
 
+export function mediaTarget(media: Media): string {
+  return media.kind === 'link' ? media.url : media.uri
+}
+
 export type Status = 'open' | 'done' | 'snoozed' | 'skipped'
 
 export type Tab = 'all' | 'today' | 'done'

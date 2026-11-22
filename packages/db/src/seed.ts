@@ -1,7 +1,18 @@
 import { dayKey, type MediaKind, type Task } from './domain'
 
+const NNG = 'https://www.nngroup.com/articles/ten-usability-heuristics/'
+const ARENA = 'https://www.are.na/'
+const PAUL_GRAHAM = 'https://paulgraham.com/greatwork.html'
+const CONTAINER_QUERIES =
+  'https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_container_queries'
+const MYMIND = 'https://mymind.com/'
+const SPOTIFY = 'https://open.spotify.com/'
 const VIDEO = 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4'
-const PDF = 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf'
+const PDF = 'https://arxiv.org/pdf/1706.03762'
+
+const PLANTS = 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1200&q=80'
+const FOOD = 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=1200&q=80'
+const BEACH = 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=80'
 
 const hoursAgo = (hours: number) => new Date(Date.now() - hours * 3_600_000).toISOString()
 const later = (days: number) => {
@@ -15,82 +26,141 @@ export function createSeedTasks(): Task[] {
   return [
     {
       id: 't1',
-      text: 'Review the handoff notes before the Friday sync',
-      source: 'work',
+      text: 'Ten Usability Heuristics — worth re-reading before the design review',
+      source: 'reading',
       createdAt: hoursAgo(2),
       dueAt: today,
       status: 'open',
+      media: {
+        kind: 'link',
+        url: NNG,
+        domain: 'nngroup.com',
+        title: 'Ten Usability Heuristics',
+        description: 'Nielsen Norman Group',
+      },
     },
     {
       id: 't2',
-      text: 'Water the plants on the balcony',
+      text: 'Balcony garden ideas for the spring replant',
       source: 'home',
       createdAt: hoursAgo(4),
       dueAt: today,
       status: 'open',
-      media: { kind: 'image', uri: 'https://picsum.photos/seed/balcony/1200/675', alt: 'Balcony plants' },
+      media: { kind: 'image', uri: PLANTS, alt: 'Green balcony plants' },
     },
     {
       id: 't3',
-      text: 'Watch the product walkthrough, then note two questions',
-      source: 'work',
+      text: 'A short flower clip — useful for the motion study',
+      source: 'reference',
       createdAt: hoursAgo(6),
       dueAt: today,
       status: 'open',
-      media: { kind: 'video', uri: VIDEO, label: 'Product walkthrough' },
+      media: { kind: 'video', uri: VIDEO, label: 'Flower study' },
     },
     {
       id: 't4',
-      text: 'Read the updated API guidelines',
-      source: 'reading',
+      text: 'Are.na — keep collecting visual references here',
+      source: 'inspiration',
       createdAt: hoursAgo(9),
       status: 'open',
       media: {
         kind: 'link',
-        url: 'https://docs.expo.dev/',
-        domain: 'docs.expo.dev',
-        title: 'Expo documentation',
-        description: 'Guides and API references for the SDK',
+        url: ARENA,
+        domain: 'are.na',
+        title: 'Are.na',
+        description: 'A place to collect and connect ideas',
       },
     },
     {
       id: 't5',
-      text: 'Check the sample agreement before signing',
-      source: 'admin',
+      text: 'Attention Is All You Need — the paper behind the transformer',
+      source: 'reading',
       createdAt: hoursAgo(12),
       dueAt: later(1),
       status: 'open',
-      media: { kind: 'pdf', uri: PDF, title: 'Sample agreement', pages: 1 },
+      media: { kind: 'pdf', uri: PDF, title: 'Attention Is All You Need', pages: 15 },
     },
     {
       id: 't6',
-      text: 'Book the dentist appointment',
-      source: 'health',
+      text: 'Try the new note layout on the wall',
+      source: 'ideas',
       createdAt: hoursAgo(20),
       dueAt: today,
       status: 'open',
     },
     {
       id: 't7',
-      text: 'Pick up the parcel from the locker',
-      source: 'home',
+      text: 'Good and Bad Procrastination — finished reading',
+      source: 'reading',
       createdAt: hoursAgo(26),
       status: 'done',
-      media: { kind: 'image', uri: 'https://picsum.photos/seed/parcel/1200/675', alt: 'Parcel locker' },
+      media: {
+        kind: 'link',
+        url: PAUL_GRAHAM,
+        domain: 'paulgraham.com',
+        title: 'Good and Bad Procrastination',
+        description: 'Paul Graham',
+      },
     },
     {
       id: 't8',
-      text: 'Renew the domain registration',
-      source: 'admin',
+      text: 'Dinner ideas for next week',
+      source: 'food',
       createdAt: hoursAgo(30),
-      status: 'snoozed',
+      status: 'open',
+      media: { kind: 'image', uri: FOOD, alt: 'Plated dinner' },
     },
     {
       id: 't9',
-      text: "Archive last month's receipts",
-      source: 'admin',
+      text: 'CSS Container Queries — revisit when the card grid changes',
+      source: 'reference',
       createdAt: hoursAgo(36),
+      dueAt: later(2),
+      status: 'snoozed',
+      media: {
+        kind: 'link',
+        url: CONTAINER_QUERIES,
+        domain: 'developer.mozilla.org',
+        title: 'CSS Container Queries',
+        description: 'MDN Web Docs',
+      },
+    },
+    {
+      id: 't10',
+      text: 'Coastal trip photos — maybe next summer',
+      source: 'travel',
+      createdAt: hoursAgo(42),
       status: 'skipped',
+      media: { kind: 'image', uri: BEACH, alt: 'Empty beach and blue sea' },
+    },
+    {
+      id: 't11',
+      text: 'mymind — the reference for how saved things should feel',
+      source: 'tools',
+      createdAt: hoursAgo(48),
+      dueAt: today,
+      status: 'open',
+      media: {
+        kind: 'link',
+        url: MYMIND,
+        domain: 'mymind.com',
+        title: 'mymind',
+        description: 'A better way to remember things',
+      },
+    },
+    {
+      id: 't12',
+      text: 'Spotify — queue for the afternoon',
+      source: 'music',
+      createdAt: hoursAgo(54),
+      status: 'open',
+      media: {
+        kind: 'link',
+        url: SPOTIFY,
+        domain: 'open.spotify.com',
+        title: 'Spotify',
+        description: 'Music for the queue',
+      },
     },
   ]
 }
@@ -102,16 +172,16 @@ export function createTask(
   source = 'you',
 ): Task {
   const defaultMedia = {
-    image: { kind: 'image' as const, uri: `https://picsum.photos/seed/${id}/1200/675`, alt: 'New image' },
-    video: { kind: 'video' as const, uri: VIDEO, label: 'New video' },
+    image: { kind: 'image' as const, uri: PLANTS, alt: 'Green balcony plants' },
+    video: { kind: 'video' as const, uri: VIDEO, label: 'Flower study' },
     link: {
       kind: 'link' as const,
-      url: 'https://docs.expo.dev/',
-      domain: 'docs.expo.dev',
-      title: 'Expo documentation',
-      description: 'Guides and API references for the SDK',
+      url: NNG,
+      domain: 'nngroup.com',
+      title: 'Ten Usability Heuristics',
+      description: 'Nielsen Norman Group',
     },
-    pdf: { kind: 'pdf' as const, uri: PDF, title: 'Sample document', pages: 1 },
+    pdf: { kind: 'pdf' as const, uri: PDF, title: 'Attention Is All You Need', pages: 15 },
   }
   return {
     id,

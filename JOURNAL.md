@@ -108,3 +108,12 @@ Append-only. One dated entry per change; a changed mind is a new entry that mark
 - First real lint run: 3 warnings, 0 errors. Two were genuine unused imports — `Status` in `packages/db/src/schema.ts` and `YStack` in `packages/ui/src/wall-card.tsx` — removed. The third is a triple-slash reference in Next-generated `apps/next/next-env.d.ts`; left as-is because it is generated output, not a source defect.
 - Final fresh gates after the fixes: `pnpm turbo run check-types test build` exit 0 — 12/12 tasks, 0 cached (full re-run, not a cache replay); `pnpm lint` exit 0 — only the benign `next-env.d.ts` warning. Working tree contains only the four Task 10 files plus the records; commit staged atomically, no push.
 - Close checkpoint: evidence on disk, ready for owner review. Native visual proof remains impossible here (no iOS simulator); shared UI is proven through Next and Expo web with live CDP runs (24/24 and 27/27) and before/after screenshots in the temp capture dir. Publishing needs owner yes.
+
+## 2026-11-22 — curate saved-link seed and add mediaTarget
+
+- Owner directive: "curated links... not too generic like real dataset of like miscellaneous to represent mymind.com content and such." Replaces picsum.photos / docs.expo.dev / dummy.pdf filler with 12 verified real URLs.
+- RED first: `packages/db/src/domain.test.ts` failed `TypeError: mediaTarget is not a function` (exit 1); a 3-line helper choosing `url` for links and `uri` otherwise made it GREEN (5/5).
+- RED first: `packages/db/src/repository.test.ts` failed 3/6 — 9 tasks not 12, generic domains, wrong no-reseed count. Rewriting `seed.ts` with the curated set made it GREEN (6/6). The spec pins the exact domain set and rejects placeholder URL patterns.
+- Curated set: nngroup.com ten heuristics, are.na, paulgraham.com, MDN container queries, mymind.com, open.spotify.com; Unsplash balcony/food/beach images; MDN flower.mp4; arXiv 1706.03762. Every URL verified with `curl -w '%{http_code} %{content_type}'` before use; rfc-editor.org/rfc/rfc8259.pdf returned 404 and was rejected.
+- `createTask` defaults now carry curated media instead of placeholders, so a composer-added card is never generic either.
+- `packages/db/scripts/seed.ts` logged a hardcoded "Seeded 9 tasks"; now prints the real count from `repo.list()`. Verified "Seeded 12 tasks".

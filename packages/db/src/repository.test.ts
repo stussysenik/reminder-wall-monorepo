@@ -4,6 +4,7 @@ import { migrate } from 'drizzle-orm/libsql/migrator'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 
+import { dayKey } from './domain'
 import { createRepository } from './repository'
 
 const migrationsFolder = fileURLToPath(new URL('../drizzle', import.meta.url))
@@ -16,24 +17,59 @@ async function freshRepository() {
 }
 
 describe('wall repository', () => {
-  it('seeds nine tasks covering all four media kinds and both non-open statuses', async () => {
+  it('seeds twelve curated tasks covering all four media kinds and statuses', async () => {
     const repo = await freshRepository()
 
     const created = await repo.seed()
     const all = await repo.list()
 
     expect(created).toBe(true)
-    expect(all).toHaveLength(9)
+    expect(all).toHaveLength(12)
     expect(all.map((task) => task.media?.kind).filter(Boolean)).toEqual([
+      'link',
       'image',
       'video',
       'link',
       'pdf',
+      'link',
       'image',
+      'link',
+      'image',
+      'link',
+      'link',
     ])
     expect(new Set(all.map((task) => task.status))).toEqual(
       new Set(['open', 'done', 'snoozed', 'skipped']),
     )
+  })
+
+  it('seeds real saved-link content rather than generic placeholders', async () => {
+    const repo = await freshRepository()
+    await repo.seed()
+    const all = await repo.list()
+
+    const links = all.flatMap((task) =>
+      task.media?.kind === 'link' ? [task.media.domain] : [],
+    )
+    expect(new Set(links)).toEqual(
+      new Set([
+        'nngroup.com',
+        'are.na',
+        'paulgraham.com',
+        'developer.mozilla.org',
+        'mymind.com',
+        'open.spotify.com',
+      ]),
+    )
+    const targets = all.flatMap((task) => {
+      const media = task.media
+      if (!media) return []
+      return [media.kind === 'link' ? media.url : media.uri]
+    })
+    expect(targets.some((url) => /picsum|example\.com|docs\.expo\.dev|dummy\.pdf/.test(url))).toBe(
+      false,
+    )
+    expect(all.filter((task) => task.dueAt === dayKey(new Date()))).toHaveLength(5)
   })
 
   it('does not reseed an already populated database', async () => {
@@ -41,7 +77,7 @@ describe('wall repository', () => {
 
     await repo.seed()
     expect(await repo.seed()).toBe(false)
-    expect(await repo.list()).toHaveLength(9)
+    expect(await repo.list()).toHaveLength(12)
   })
 
   it('adds a task, changes its status and text, then restores it', async () => {
