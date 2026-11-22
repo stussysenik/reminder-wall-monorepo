@@ -1,4 +1,11 @@
-export { ApiError, fetchTasks } from './api'
+export {
+  addTask,
+  ApiError,
+  fetchTasks,
+  setTaskStatus,
+  setTaskText,
+  type AddTaskInput,
+} from './api'
 export {
   initialState,
   tabCounts,

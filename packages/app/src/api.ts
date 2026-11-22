@@ -1,4 +1,4 @@
-import type { Task } from '@wall/db/domain'
+import type { MediaKind, Status, Task } from '@wall/db/domain'
 
 export class ApiError extends Error {
   constructor(
@@ -10,10 +10,46 @@ export class ApiError extends Error {
   }
 }
 
-export async function fetchTasks(baseUrl = '/api'): Promise<Task[]> {
-  const response = await fetch(`${baseUrl}/tasks`)
+export interface AddTaskInput {
+  text: string
+  source?: string
+  kind?: MediaKind | null
+}
+
+async function request<T>(url: string, init: RequestInit | undefined, failure: string): Promise<T> {
+  const response = await fetch(url, init)
   if (!response.ok) {
-    throw new ApiError(response.status, `Failed to load tasks (${response.status})`)
+    throw new ApiError(response.status, `${failure} (${response.status})`)
   }
-  return (await response.json()) as Task[]
+  return (await response.json()) as T
+}
+
+export function fetchTasks(baseUrl = '/api'): Promise<Task[]> {
+  return request<Task[]>(`${baseUrl}/tasks`, undefined, 'Failed to load tasks')
+}
+
+const jsonInit = (method: 'POST' | 'PATCH', body: unknown): RequestInit => ({
+  method,
+  headers: { 'content-type': 'application/json' },
+  body: JSON.stringify(body),
+})
+
+export function addTask(baseUrl: string, input: AddTaskInput): Promise<Task> {
+  return request<Task>(`${baseUrl}/tasks`, jsonInit('POST', input), 'Failed to add task')
+}
+
+export function setTaskStatus(baseUrl: string, id: string, status: Status): Promise<Task> {
+  return request<Task>(
+    `${baseUrl}/tasks/${encodeURIComponent(id)}`,
+    jsonInit('PATCH', { status }),
+    'Failed to update task',
+  )
+}
+
+export function setTaskText(baseUrl: string, id: string, text: string): Promise<Task> {
+  return request<Task>(
+    `${baseUrl}/tasks/${encodeURIComponent(id)}`,
+    jsonInit('PATCH', { text }),
+    'Failed to update task',
+  )
 }

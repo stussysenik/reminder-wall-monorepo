@@ -64,7 +64,7 @@ export function WallCard({ task, onStatus, onEdit, onOpen, mediaPreview }: WallC
           )}
         </XStack>
         {onEdit ? (
-          <Button {...bareButton} cursor="pointer" onPress={() => onEdit(task.id)}>
+          <Button {...bareButton} cursor="pointer" onPress={() => onEdit(task.id)} testID={`edit-${task.id}`}>
             <Text color="$accent" fontSize="$1">Edit</Text>
           </Button>
         ) : (

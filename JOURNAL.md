@@ -72,3 +72,13 @@ Append-only. One dated entry per change; a changed mind is a new entry that mark
 - `/favicon.ico` 404 was the sole console error; adding `app/icon.svg` made the browser stop requesting it.
 - Verification: `pnpm turbo run check-types test build` exit 0 (10/10 tasks, 14 tests: 4 db + 4 api + 6 app). Headless Chrome CDP against the production server: 9 cards, tab counts `All 9 / Today 4 / Done 1`, 2 images + 1 video preview, zero console/page errors, `scrollWidth == innerWidth == 430` at mobile width. Screenshots `wall-desktop.png` and `wall-mobile-430.png` captured after media load.
 - Visual proof is in the temp capture dir, not the repo — final before/after assets ship with Task 10.
+
+## 2026-11-22 — Task 7 web actions and web-flow checkpoint
+
+- RED first: `packages/app/src/api.test.ts` failed 4/10 (missing `addTask`/`setTaskStatus`/`setTaskText`); implementing mutation helpers in `api.ts` made it GREEN (10/10). Helpers funnel through one `request()` that throws `ApiError` with the HTTP status, so a failed mutation surfaces a typed boundary error instead of `any`.
+- API owns every domain mutation; the client hook only holds tasks plus UI state. `useWall` now exposes async intents `add`/`setStatus`/`edit` alongside `refresh`/`setTab`/`reload`, plus `saving` and `error`. A pending counter drives `saving`; a failed intent sets `error` and leaves state untouched.
+- Web composer and edit row are host-specific in `apps/next/app` — never in `@wall/ui`, which stays free of host imports. Added a `testID` to the shared card's Edit button so the real surface is drivable by CDP.
+- Done-on-done toggles back to open, giving every status action a reversible path from the card itself; Restore covers snoozed/skipped.
+- CDP script pitfall: `Runtime.evaluate` with `returnByValue: true` cannot serialize a DOM element — a `waitFor` predicate returning `querySelector(...)` threw `Object reference chain is too long`. Wrapping the expression in `Boolean(...)` inside the page fixed it.
+- Verification: `pnpm turbo run check-types test build` exit 0 (10/10 tasks); after the Edit `testID`, `pnpm turbo run check-types build` exit 0 (7/7). Headless Chrome CDP on the production server with a fresh 9-task DB: 24/24 checks — add (with image kind), Done/Restore/Snooze/Skip against the API, tab filters, reshuffle preserving the card set, edit, reload persistence, no horizontal overflow at 430px, clean console. Screenshots `wall-task7-before.png`, `wall-task7-after.png`, `wall-task7-mobile.png` in the temp capture dir.
+- Web flow green; visual proof still ships with Task 10.

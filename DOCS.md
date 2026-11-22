@@ -18,8 +18,8 @@
 - [x] 2026-11-22 — Checkpoint: Foundation green (install, typecheck, seed, API smoke)
 - [x] 2026-11-22 — Task 5: Next.js shell with UnoCSS, Tamagui provider, Hono mount
 - [x] 2026-11-22 — Task 6: live wall from DB via mounted /api/tasks
-- [ ] 2026-11-22 — Task 7: composer, actions, tabs, refresh reshuffle on web
-- [ ] 2026-11-22 — Checkpoint: Web flow green
+- [x] 2026-11-22 — Task 7: composer, actions, tabs, refresh reshuffle on web
+- [x] 2026-11-22 — Checkpoint: Web flow green (CDP 24/24)
 - [ ] 2026-11-22 — Task 8: Expo shell with Metro monorepo config and shared Card
 - [ ] 2026-11-22 — Task 9: live wall on Expo via the Hono contract
 - [ ] 2026-11-22 — Checkpoint: Cross-platform parity (shared UI + shared contract)
