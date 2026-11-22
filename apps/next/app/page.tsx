@@ -1,7 +1,7 @@
 'use client'
 
 import { tabCounts, useWall, visibleTasks } from '@wall/app'
-import type { Media, Status, Tab, Task } from '@wall/db/domain'
+import { mediaTarget, type Media, type Status, type Tab, type Task } from '@wall/db/domain'
 import { WallCard } from '@wall/ui'
 import { useState } from 'react'
 import { Button, Separator, Text, TextArea, View, XStack, YStack } from 'tamagui'
@@ -110,6 +110,10 @@ export default function Home() {
     setEditingId(null)
   }
 
+  function handleOpen(media: Media) {
+    window.open(mediaTarget(media), '_blank', 'noopener,noreferrer')
+  }
+
   return (
     <main className="mx-auto max-w-[600px] px-4 py-6">
       <XStack alignItems="center" justifyContent="space-between" marginBottom="$3">
@@ -167,6 +171,7 @@ export default function Home() {
               <WallCard
                 task={task}
                 mediaPreview={webPreview}
+                onOpen={handleOpen}
                 onStatus={handleStatus}
                 onEdit={setEditingId}
               />

@@ -92,6 +92,7 @@ export function WallCard({ task, onStatus, onEdit, onOpen, mediaPreview }: WallC
         <MediaView
           media={task.media}
           onOpen={onOpen}
+          testID={`media-${task.id}`}
           preview={mediaPreview?.(task.media)}
         />
       )}

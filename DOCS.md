@@ -26,3 +26,4 @@
 - [x] 2026-11-22 — Task 10: records, final gates, atomic commits
 - [x] 2026-11-22 — Checkpoint: Complete (evidence on disk, ready for owner review)
 - [x] 2026-11-22 — Task 11: curated real-link seed and mediaTarget helper
+- [x] 2026-11-22 — Checkpoint: Production interactivity green (CDP 32/32 web + 32/32 Expo static)

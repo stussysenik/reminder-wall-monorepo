@@ -1,8 +1,8 @@
 import { resolveApiBaseUrl, tabCounts, useWall, visibleTasks } from '@wall/app'
-import type { Status, Tab, Task } from '@wall/db/domain'
+import { mediaTarget, type Media, type Status, type Tab, type Task } from '@wall/db/domain'
 import { WallCard } from '@wall/ui'
 import { useState } from 'react'
-import { ScrollView } from 'react-native'
+import { Linking, ScrollView } from 'react-native'
 import { Button, Separator, Text, TextArea, XStack, YStack } from 'tamagui'
 
 import { Composer } from '../composer'
@@ -91,6 +91,10 @@ export default function WallScreen() {
     setEditingId(null)
   }
 
+  function handleOpen(media: Media) {
+    void Linking.openURL(mediaTarget(media))
+  }
+
   return (
     <YStack flex={1} backgroundColor="$bg" testID="wall-screen">
       <ScrollView>
@@ -152,6 +156,7 @@ export default function WallScreen() {
               ) : (
                 <WallCard
                   task={task}
+                  onOpen={handleOpen}
                   onStatus={handleStatus}
                   onEdit={setEditingId}
                 />

@@ -5,6 +5,7 @@ import { Button, Text, View } from 'tamagui'
 export interface MediaViewProps {
   media: Media
   onOpen?: (media: Media) => void
+  testID?: string
   // Platform app injects a real preview (DOM img/video on web, expo modules on native).
   preview?: ReactNode
 }
@@ -36,7 +37,7 @@ function describe(media: Media): MediaInfo {
   }
 }
 
-export function MediaView({ media, onOpen, preview }: MediaViewProps) {
+export function MediaView({ media, onOpen, testID, preview }: MediaViewProps) {
   const info = describe(media)
   const isFile = media.kind === 'link' || media.kind === 'pdf'
   return (
@@ -54,6 +55,7 @@ export function MediaView({ media, onOpen, preview }: MediaViewProps) {
         overflow="hidden"
         padding={isFile ? '$3' : 0}
         cursor="pointer"
+        testID={testID}
         accessibilityLabel={`${info.kind}: ${info.title}`}
       >
         {preview ??

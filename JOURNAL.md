@@ -117,3 +117,14 @@ Append-only. One dated entry per change; a changed mind is a new entry that mark
 - Curated set: nngroup.com ten heuristics, are.na, paulgraham.com, MDN container queries, mymind.com, open.spotify.com; Unsplash balcony/food/beach images; MDN flower.mp4; arXiv 1706.03762. Every URL verified with `curl -w '%{http_code} %{content_type}'` before use; rfc-editor.org/rfc/rfc8259.pdf returned 404 and was rejected.
 - `createTask` defaults now carry curated media instead of placeholders, so a composer-added card is never generic either.
 - `packages/db/scripts/seed.ts` logged a hardcoded "Seeded 9 tasks"; now prints the real count from `repo.list()`. Verified "Seeded 12 tasks".
+
+## 2026-11-22 — open media on both hosts and verify production interactivity
+
+- `MediaView` accepts an optional `testID`; `WallCard` passes `media-${task.id}` so the real DOM is drivable without relying on fixture text.
+- Next host calls `window.open(mediaTarget(media), '_blank', 'noopener,noreferrer')`; Expo host calls `Linking.openURL(mediaTarget(media))`. The shared helper owns the link-vs-URI rule; hosts only supply the platform opener.
+- Full gate: `pnpm turbo run check-types test build` exit 0 (12/12), `pnpm lint` exit 0 — the only warning is the generated `apps/next/next-env.d.ts` triple-slash reference.
+- Production/static CDP 32/32 on Next (`localhost:3000`) and 32/32 on Expo web static export (`localhost:3001`): All 12 / Today 5 / Done 1, both filters, link and image opening, composer add with image kind, Done/Restore/Snooze/Skip against the API, reshuffle, edit, reload persistence, no overflow at 430px, clean console.
+- Storage restart PASS: API killed and restarted; mutated 13-task state byte-identical (`count`, `id`, `status`, `text`).
+- Reseed pitfall sharpened: deleting `data/wall.db` orphans the libSQL handle in BOTH the standalone API and the running Next server. After three reseeds `localhost:3000/api/tasks` still served 13 stale tasks while the standalone API served 12. Restarting `next start` fixed it — final screenshots show All 12 / Today 5 / Done 1.
+- Early blank image previews were capture timing, not a defect: Chrome reports `naturalWidth: 1200` and `fetch 200` for all Unsplash URLs. Settled captures: `wall-task11-next-curated.png`, `-today.png`, `-done.png`, `-mobile-settled.png` in the temp capture dir.
+- Native visual proof remains impossible here (no iOS simulator); shared UI is proven through Next production and Expo web static export. Publishing needs owner yes; nothing pushed.
