@@ -26,3 +26,10 @@ Append-only. One dated entry per change; a changed mind is a new entry that mark
 - Pinned TypeScript `~6.0.3` to match working v1; current latest is 7.0.2, not adopted.
 - Gates: `pnpm install` exit 0 (39 packages); `pnpm turbo run check-types` exit 0 (no packages define the task yet — expected at scaffold stage).
 - Greenfield git on `main`; docs commit `e1cf703`; working branch `feat/cross-platform-wall`. Nothing pushed.
+
+## 2026-11-22 — Task 2 design tokens
+
+- `packages/config` exports `createTamagui` config, `createTokens`, and the `TamaguiCustomConfig` augmentation so `$`-tokens are typed everywhere.
+- Ported all v1 light tokens verbatim: 10 colours, 5 space steps, 4 radii, 4 type sizes (as font steps 1–4). Tokens are the only colour source; no hex lives in components.
+- Light theme also carries Tamagui's standard `background`/`color`/`borderColor`/`shadowColor` keys so core components resolve without extra overrides.
+- Config-only change: no behavioural test, gate is `pnpm turbo run check-types` exit 0. Peer warnings from Tamagui are non-blocking.
