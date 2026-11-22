@@ -203,12 +203,18 @@ importers:
       '@wall/api':
         specifier: workspace:*
         version: link:../api
+      '@wall/app':
+        specifier: workspace:*
+        version: link:../../packages/app
       '@wall/config':
         specifier: workspace:*
         version: link:../../packages/config
       '@wall/db':
         specifier: workspace:*
         version: link:../../packages/db
+      '@wall/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       hono:
         specifier: ^4.13.19
         version: 4.13.19
@@ -247,6 +253,19 @@ importers:
         specifier: ^66.13.0
         version: 66.13.0(@oxc-project/types@0.156.0)(@unocss/postcss@66.13.0(postcss@8.5.33))(cac@7.1.1)(rolldown@1.2.19)(srvx@1.0.8)(vite@8.3.8(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15))
 
+  packages/app:
+    dependencies:
+      '@wall/db':
+        specifier: workspace:*
+        version: link:../db
+    devDependencies:
+      '@types/react':
+        specifier: ~19.3.0
+        version: 19.3.0
+      react:
+        specifier: 19.3.0
+        version: 19.3.0
+
   packages/config:
     dependencies:
       react:
@@ -284,6 +303,25 @@ importers:
       tsx:
         specifier: ^4.20.0
         version: 4.23.15
+
+  packages/ui:
+    dependencies:
+      '@wall/config':
+        specifier: workspace:*
+        version: link:../config
+      '@wall/db':
+        specifier: workspace:*
+        version: link:../db
+      tamagui:
+        specifier: ^3.3.3
+        version: 3.3.3(@babel/core@7.29.13(supports-color@8.1.1))(react-dom@19.3.0(react@19.3.0))(react-native-safe-area-context@5.11.1(react-native@0.88.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0))(react-native-web@0.21.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.13(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      '@types/react':
+        specifier: ~19.3.0
+        version: 19.3.0
+      react:
+        specifier: 19.3.0
+        version: 19.3.0
 
 packages:
 

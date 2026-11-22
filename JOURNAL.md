@@ -61,3 +61,14 @@ Append-only. One dated entry per change; a changed mind is a new entry that mark
 - `turbo.json` makes `check-types` depend on `build`: Next regenerates `.next/types` during build and `tsc` includes that glob, so a parallel run gave TS6053 on transient files. Sequential gate is deterministic.
 - Gates: `pnpm --filter @wall/next build` exit 0; runtime `curl /` 200 with page markers, `curl /api/tasks` 200 with 9 tasks and 4 statuses; `pnpm turbo run check-types test build` exit 0, 7/7 tasks, 8 tests.
 - Visual proof deferred until the wall renders in Task 7 — a screenshot of the static shell would be throwaway. Screenshots captured against the real surface at final review.
+
+## 2026-11-22 — Task 6 live wall and shared UI
+
+- RED first: `packages/app/src/state.test.ts` failed on missing `@wall/db/domain` link, then on missing `./state` (exit 1). `@wall/db` already exported `./domain`; `pnpm install` wired the workspace. Implementing the pure reducer made 6/6 tests GREEN (exit 0).
+- API owns domain mutations; the client store holds only tasks plus UI state (order/seed/tab). `useWall` fetches `/api/tasks`, exposes `loading`/`error`/`reload`, and dispatches into the pure reducer. Empty, loading and error states are honest.
+- New `@wall/ui` is presentational with zero Expo imports. `MediaView` takes an optional `preview: ReactNode` so the host app injects real media — web passes DOM `<img>`/`<video>`, native will pass expo modules in Task 9.
+- Tamagui 3 `Button` has no `unstyled` prop; explicit `backgroundColor="transparent"`, `borderWidth={0}`, `padding={0}` replaces it. `@wall/app` is browser code — its tsconfig must not declare `types: ["node"]` without the dependency.
+- Two visual defects found only by looking at the real surface: (1) config defined `space` as `xs..xl`, so every `$1`–`$4` spacing prop silently resolved to nothing — numeric aliases were added at the token source; (2) `lineHeight={20}` is a CSS multiplier and rendered each task text 320px tall — removed, the font token already supplies 20px. A DOM-count-only check would have passed both.
+- `/favicon.ico` 404 was the sole console error; adding `app/icon.svg` made the browser stop requesting it.
+- Verification: `pnpm turbo run check-types test build` exit 0 (10/10 tasks, 14 tests: 4 db + 4 api + 6 app). Headless Chrome CDP against the production server: 9 cards, tab counts `All 9 / Today 4 / Done 1`, 2 images + 1 video preview, zero console/page errors, `scrollWidth == innerWidth == 430` at mobile width. Screenshots `wall-desktop.png` and `wall-mobile-430.png` captured after media load.
+- Visual proof is in the temp capture dir, not the repo — final before/after assets ship with Task 10.

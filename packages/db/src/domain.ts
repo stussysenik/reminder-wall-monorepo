@@ -8,6 +8,8 @@ export type Media =
 
 export type Status = 'open' | 'done' | 'snoozed' | 'skipped'
 
+export type Tab = 'all' | 'today' | 'done'
+
 export interface Task {
   id: string
   text: string

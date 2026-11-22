@@ -14,8 +14,9 @@ const color = {
   later: '#FFD400',
 } as const
 
-const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24 } as const
-const radius = { sm: 2, md: 6, lg: 12, pill: 999 } as const
+// Numeric aliases back the $1–$5 spacing used across shared UI.
+const space = { 1: 4, 2: 8, 3: 12, 4: 16, 5: 24, xs: 4, sm: 8, md: 12, lg: 16, xl: 24 } as const
+const radius = { 1: 2, 2: 6, 3: 12, sm: 2, md: 6, lg: 12, pill: 999 } as const
 
 const font = createFont({
   family: isWeb

@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const config = {
   reactStrictMode: true,
-  transpilePackages: ['@wall/api', '@wall/config', '@wall/db'],
+  transpilePackages: ['@wall/api', '@wall/app', '@wall/config', '@wall/db', '@wall/ui'],
   serverExternalPackages: ['@libsql/client', 'libsql', 'drizzle-orm'],
   webpack: (webpackConfig, { isServer }) => {
     // libsql resolves its native binding with a computed require; let Node load it at runtime.

@@ -11,8 +11,10 @@
   "dependencies": {
     "@hono/vercel": "^1.0.1",
     "@wall/api": "workspace:*",
+    "@wall/app": "workspace:*",
     "@wall/config": "workspace:*",
     "@wall/db": "workspace:*",
+    "@wall/ui": "workspace:*",
     "hono": "^4.13.19",
     "next": "15.5.29",
     "react": "19.3.0",
