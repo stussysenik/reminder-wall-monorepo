@@ -163,3 +163,10 @@ Append-only. One dated entry per change; a changed mind is a new entry that mark
 - CDP 43/43 on Next 3000 and 43/43 on Expo static 3001, re-run fresh in the closing turn; all four servers 200 (Next, Expo static, API, Chrome CDP).
 - Visual proof web-only: `wall-filter-next-before.png` (All 13) and `wall-filter-next-after-pdf.png` (Filter PDF 1 selected, one PDF card) in the temp capture dir. Native visual proof still impossible here (no iOS simulator); shared UI proven through both web surfaces.
 - Publishing needs a fresh owner yes — the prior yes applied only to `8500e1a`. This change is committed locally but NOT pushed.
+
+## 2026-11-22 — publish filter labels
+
+- Supersedes the "committed locally but NOT pushed" line in the label composer vs filter rows entry above — owner gave explicit yes this turn ("great push to remote").
+- Pushed `feat/cross-platform-wall` `8500e1a..4884e55`; `git ls-remote origin refs/heads/feat/cross-platform-wall` read back `4884e557a6b10a463bf4ca46a2688314e9c96720`, identical to local HEAD. `main` unchanged at `e1cf7031bf11cd729be5ab3124be83a92adadd42`.
+- Pre-push hook ran the full test suite — app 18/18, API 5/5, DB 6/6 — all green; `PUSH_EXIT=0`.
+- Servers untouched and still live: Next 3000, Expo static 3001, API 8787 `/tasks`, Chrome CDP 9222 all HTTP 200.
