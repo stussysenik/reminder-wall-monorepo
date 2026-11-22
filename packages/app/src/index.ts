@@ -2,6 +2,7 @@ export {
   addTask,
   ApiError,
   fetchTasks,
+  resolveApiBaseUrl,
   setTaskStatus,
   setTaskText,
   type AddTaskInput,

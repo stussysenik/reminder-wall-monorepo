@@ -54,6 +54,14 @@ describe('wall api', () => {
     expect(await res.json()).toEqual(seeded)
   })
 
+  it('allows cross-origin reads for the Expo client', async () => {
+    const res = await createApp(fakeRepo(seeded)).request('/tasks', {
+      headers: { origin: 'http://localhost:3001' },
+    })
+
+    expect(res.headers.get('access-control-allow-origin')).toBe('*')
+  })
+
   it('POST /tasks adds a task and returns 201', async () => {
     const repo = fakeRepo(seeded)
     const res = await createApp(repo).request('/tasks', {

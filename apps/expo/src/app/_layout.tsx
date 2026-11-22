@@ -15,7 +15,7 @@ export default function RootLayout() {
     <TamaguiProvider config={config} defaultTheme="light">
       <View style={rootStyle}>
         <StatusBar style="dark" />
-        <Stack screenOptions={{ title: 'Reminder Wall' }} />
+        <Stack screenOptions={{ headerShown: false }} />
       </View>
     </TamaguiProvider>
   )

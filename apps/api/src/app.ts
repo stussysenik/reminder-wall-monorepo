@@ -1,5 +1,6 @@
 import type { MediaKind, Status, Task } from '@wall/db/domain'
 import { Hono } from 'hono'
+import { cors } from 'hono/cors'
 
 export interface AddTaskInput {
   text: string
@@ -24,6 +25,8 @@ const json = (body: unknown, status: 200 | 201 | 400 | 404) =>
 export function createApp(repo: ApiRepo, basePath = '') {
   // Hono only prefixes routes registered after basePath is set at construction.
   const app = new Hono().basePath(basePath)
+  // Expo web fetches this contract from another origin; Next mounts it same-origin.
+  app.use('*', cors())
 
   app.get('/tasks', async () => json(await repo.list(), 200))
 

@@ -21,6 +21,6 @@
 - [x] 2026-11-22 — Task 7: composer, actions, tabs, refresh reshuffle on web
 - [x] 2026-11-22 — Checkpoint: Web flow green (CDP 24/24)
 - [x] 2026-11-22 — Task 8: Expo shell with Metro monorepo config and shared Card
-- [ ] 2026-11-22 — Task 9: live wall on Expo via the Hono contract
-- [ ] 2026-11-22 — Checkpoint: Cross-platform parity (shared UI + shared contract)
+- [x] 2026-11-22 — Task 9: live wall on Expo via the Hono contract
+- [x] 2026-11-22 — Checkpoint: Cross-platform parity (shared UI + shared contract)
 - [ ] 2026-11-22 — Task 10: records, final gates, atomic commits

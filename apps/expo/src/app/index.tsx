@@ -1,34 +1,163 @@
-import type { Task } from '@wall/db/domain'
+import { resolveApiBaseUrl, tabCounts, useWall, visibleTasks } from '@wall/app'
+import type { Status, Tab, Task } from '@wall/db/domain'
 import { WallCard } from '@wall/ui'
+import { useState } from 'react'
 import { ScrollView } from 'react-native'
-import { YStack } from 'tamagui'
+import { Button, Separator, Text, TextArea, XStack, YStack } from 'tamagui'
 
-// Task 8 shell proof: the shared card on the real Expo surface. Task 9 swaps these fixtures for the Hono contract.
-const preview: Task[] = [
-  {
-    id: 'preview-1',
-    text: 'Review the handoff notes before the Friday sync',
-    source: 'Work',
-    createdAt: '2026-11-22T09:00:00.000Z',
-    dueAt: '2026-11-22',
-    status: 'open',
-  },
-  {
-    id: 'preview-2',
-    text: 'Queue the next set of reminders',
-    source: 'Personal',
-    createdAt: '2026-11-22T08:00:00.000Z',
-    status: 'snoozed',
-  },
+import { Composer } from '../composer'
+
+// Static reference so Metro inlines it at build time; the standalone Hono server is the dev default.
+const API_BASE_URL = resolveApiBaseUrl(
+  process.env.EXPO_PUBLIC_API_BASE_URL,
+  'http://localhost:8787',
+)
+
+const tabs: { key: Tab; label: string }[] = [
+  { key: 'all', label: 'All' },
+  { key: 'today', label: 'Today' },
+  { key: 'done', label: 'Done' },
 ]
 
-export default function WallScreen() {
+function EditRow({
+  task,
+  onSave,
+  onCancel,
+}: {
+  task: Task
+  onSave: (text: string) => void
+  onCancel: () => void
+}) {
+  const [value, setValue] = useState(task.text)
   return (
-    <YStack flex={1} backgroundColor="$bg">
+    <YStack padding="$4" gap="$2">
+      <TextArea
+        testID={`edit-input-${task.id}`}
+        value={value}
+        onChangeText={setValue}
+        maxLength={280}
+        minHeight={44}
+        backgroundColor="$surface"
+        borderWidth={1}
+        borderColor="$hairline"
+        padding="$2"
+        fontSize="$2"
+      />
+      <XStack gap="$4" justifyContent="flex-end">
+        <Button
+          testID={`edit-cancel-${task.id}`}
+          onPress={onCancel}
+          backgroundColor="transparent"
+          borderWidth={0}
+          padding={0}
+          cursor="pointer"
+        >
+          <Text fontSize="$1" color="$muted">Cancel</Text>
+        </Button>
+        <Button
+          testID={`edit-save-${task.id}`}
+          onPress={() => onSave(value.trim())}
+          disabled={value.trim().length === 0}
+          backgroundColor="$text"
+          borderRadius={999}
+          paddingHorizontal="$4"
+          paddingVertical="$2"
+          cursor="pointer"
+        >
+          <Text fontSize="$1" color="$bg" fontWeight="700">Save</Text>
+        </Button>
+      </XStack>
+    </YStack>
+  )
+}
+
+export default function WallScreen() {
+  const { state, loading, saving, error, add, setStatus, edit, refresh, setTab } = useWall({
+    baseUrl: API_BASE_URL,
+  })
+  const [editingId, setEditingId] = useState<string | null>(null)
+  const cards = visibleTasks(state)
+  const counts = tabCounts(state)
+
+  function handleStatus(id: string, status: Status) {
+    const current = state.tasks.find((task) => task.id === id)
+    const next = status === 'done' && current?.status === 'done' ? 'open' : status
+    void setStatus(id, next)
+  }
+
+  function handleSave(id: string, text: string) {
+    if (!text) return
+    void edit(id, text)
+    setEditingId(null)
+  }
+
+  return (
+    <YStack flex={1} backgroundColor="$bg" testID="wall-screen">
       <ScrollView>
-        <YStack gap="$3" padding="$4">
-          {preview.map((task) => (
-            <WallCard key={task.id} task={task} />
+        <YStack maxWidth={600} width="100%" alignSelf="center" padding="$4">
+          <XStack alignItems="center" justifyContent="space-between" marginBottom="$3">
+            <Text fontSize="$4" fontWeight="600">Reminder Wall</Text>
+            <Button
+              testID="refresh"
+              onPress={refresh}
+              backgroundColor="transparent"
+              borderWidth={0}
+              padding={0}
+              cursor="pointer"
+            >
+              <Text fontSize="$1" color="$accent">Refresh</Text>
+            </Button>
+          </XStack>
+
+          <Composer onAdd={add} saving={saving} />
+          <Separator marginBottom="$2" />
+
+          <XStack gap="$4" marginBottom="$2" marginTop="$2">
+            {tabs.map((tab) => (
+              <Button
+                key={tab.key}
+                backgroundColor="transparent"
+                borderWidth={0}
+                padding={0}
+                cursor="pointer"
+                onPress={() => setTab(tab.key)}
+                testID={`tab-${tab.key}`}
+              >
+                <Text
+                  fontWeight="600"
+                  fontSize="$1"
+                  color={state.tab === tab.key ? '$accent' : '$muted'}
+                >
+                  {tab.label} {counts[tab.key]}
+                </Text>
+              </Button>
+            ))}
+          </XStack>
+          <Separator marginBottom="$2" />
+
+          {loading && <Text color="$muted">Loading reminders…</Text>}
+          {error && <Text color="$muted" testID="error" marginBottom="$2">{error}</Text>}
+          {!loading && !error && cards.length === 0 && (
+            <Text color="$muted">No reminders in this view</Text>
+          )}
+
+          {cards.map((task) => (
+            <YStack key={task.id}>
+              {editingId === task.id ? (
+                <EditRow
+                  task={task}
+                  onSave={(text) => handleSave(task.id, text)}
+                  onCancel={() => setEditingId(null)}
+                />
+              ) : (
+                <WallCard
+                  task={task}
+                  onStatus={handleStatus}
+                  onEdit={setEditingId}
+                />
+              )}
+              <Separator />
+            </YStack>
           ))}
         </YStack>
       </ScrollView>

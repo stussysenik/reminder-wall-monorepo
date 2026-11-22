@@ -197,6 +197,9 @@ importers:
 
   apps/expo:
     dependencies:
+      '@wall/app':
+        specifier: workspace:*
+        version: link:../../packages/app
       '@wall/config':
         specifier: workspace:*
         version: link:../../packages/config

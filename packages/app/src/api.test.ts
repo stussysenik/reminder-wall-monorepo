@@ -1,7 +1,7 @@
 import type { Task } from '@wall/db/domain'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { addTask, ApiError, setTaskStatus, setTaskText } from './api'
+import { addTask, ApiError, resolveApiBaseUrl, setTaskStatus, setTaskText } from './api'
 
 const task: Task = {
   id: 't1',
@@ -66,5 +66,21 @@ describe('api mutations', () => {
 
     await expect(setTaskStatus('/api', 'missing', 'done')).rejects.toBeInstanceOf(ApiError)
     await expect(setTaskStatus('/api', 'missing', 'done')).rejects.toMatchObject({ status: 404 })
+  })
+})
+
+describe('resolveApiBaseUrl', () => {
+  it('uses the fallback when nothing is configured', () => {
+    expect(resolveApiBaseUrl(undefined, 'http://localhost:8787')).toBe('http://localhost:8787')
+  })
+
+  it('uses the fallback for blank configuration', () => {
+    expect(resolveApiBaseUrl('   ', 'http://localhost:8787')).toBe('http://localhost:8787')
+  })
+
+  it('keeps a configured URL and drops trailing slashes', () => {
+    expect(resolveApiBaseUrl('  http://localhost:8787/api/  ', 'http://localhost:8787')).toBe(
+      'http://localhost:8787/api',
+    )
   })
 })

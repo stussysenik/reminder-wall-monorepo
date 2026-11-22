@@ -16,6 +16,13 @@ export interface AddTaskInput {
   kind?: MediaKind | null
 }
 
+// One home for the API base URL rule. Expo supplies an absolute URL through
+// EXPO_PUBLIC_API_BASE_URL; Next uses the relative '/api' default at the call site.
+export function resolveApiBaseUrl(configured: string | undefined, fallback: string): string {
+  const value = (configured ?? '').trim()
+  return value ? value.replace(/\/+$/, '') : fallback
+}
+
 async function request<T>(url: string, init: RequestInit | undefined, failure: string): Promise<T> {
   const response = await fetch(url, init)
   if (!response.ok) {

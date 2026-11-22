@@ -12,6 +12,7 @@
     "check-types": "tsc --noEmit"
   },
   "dependencies": {
+    "@wall/app": "workspace:*",
     "@wall/config": "workspace:*",
     "@wall/db": "workspace:*",
     "@wall/ui": "workspace:*",
