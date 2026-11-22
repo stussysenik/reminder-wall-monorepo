@@ -1,6 +1,6 @@
-import { resolveApiBaseUrl, tabCounts, useWall, visibleTasks } from '@wall/app'
+import { mediaCounts, resolveApiBaseUrl, tabCounts, useWall, visibleTasks } from '@wall/app'
 import { mediaTarget, type Media, type Status, type Tab, type Task } from '@wall/db/domain'
-import { WallCard } from '@wall/ui'
+import { MediaFilterRow, WallCard } from '@wall/ui'
 import { useState } from 'react'
 import { Linking, ScrollView } from 'react-native'
 import { Button, Separator, Text, TextArea, XStack, YStack } from 'tamagui'
@@ -72,12 +72,12 @@ function EditRow({
 }
 
 export default function WallScreen() {
-  const { state, loading, saving, error, add, setStatus, edit, refresh, setTab } = useWall({
-    baseUrl: API_BASE_URL,
-  })
+  const { state, loading, saving, error, add, setStatus, edit, refresh, setTab, setMediaFilter } =
+    useWall({ baseUrl: API_BASE_URL })
   const [editingId, setEditingId] = useState<string | null>(null)
   const cards = visibleTasks(state)
   const counts = tabCounts(state)
+  const kindCounts = mediaCounts(state)
 
   function handleStatus(id: string, status: Status) {
     const current = state.tasks.find((task) => task.id === id)
@@ -136,6 +136,9 @@ export default function WallScreen() {
                 </Text>
               </Button>
             ))}
+          </XStack>
+          <XStack marginBottom="$2" marginTop="$1">
+            <MediaFilterRow filter={state.mediaFilter} counts={kindCounts} onSelect={setMediaFilter} />
           </XStack>
           <Separator marginBottom="$2" />
 

@@ -9,6 +9,7 @@ export {
 } from './api'
 export {
   initialState,
+  mediaCounts,
   tabCounts,
   visibleTasks,
   wallReducer,

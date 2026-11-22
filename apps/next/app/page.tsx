@@ -1,8 +1,8 @@
 'use client'
 
-import { tabCounts, useWall, visibleTasks } from '@wall/app'
+import { mediaCounts, tabCounts, useWall, visibleTasks } from '@wall/app'
 import { mediaTarget, type Media, type Status, type Tab, type Task } from '@wall/db/domain'
-import { WallCard } from '@wall/ui'
+import { MediaFilterRow, WallCard } from '@wall/ui'
 import { useState } from 'react'
 import { Button, Separator, Text, TextArea, View, XStack, YStack } from 'tamagui'
 
@@ -93,10 +93,12 @@ function EditRow({
 }
 
 export default function Home() {
-  const { state, loading, saving, error, add, setStatus, edit, refresh, setTab } = useWall()
+  const { state, loading, saving, error, add, setStatus, edit, refresh, setTab, setMediaFilter } =
+    useWall()
   const [editingId, setEditingId] = useState<string | null>(null)
   const cards = visibleTasks(state)
   const counts = tabCounts(state)
+  const kindCounts = mediaCounts(state)
 
   function handleStatus(id: string, status: Status) {
     const current = state.tasks.find((task) => task.id === id)
@@ -153,6 +155,9 @@ export default function Home() {
             </Text>
           </Button>
         ))}
+      </XStack>
+      <XStack marginBottom="$2" marginTop="$1">
+        <MediaFilterRow filter={state.mediaFilter} counts={kindCounts} onSelect={setMediaFilter} />
       </XStack>
       <Separator marginBottom="$2" />
 

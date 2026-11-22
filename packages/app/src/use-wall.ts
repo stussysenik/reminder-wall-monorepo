@@ -1,4 +1,4 @@
-import type { Status, Tab, Task } from '@wall/db/domain'
+import type { MediaKind, Status, Tab, Task } from '@wall/db/domain'
 import { useCallback, useEffect, useReducer, useState } from 'react'
 
 import { addTask, fetchTasks, setTaskStatus, setTaskText, type AddTaskInput } from './api'
@@ -19,6 +19,7 @@ export interface WallController {
   edit: (id: string, text: string) => Promise<void>
   refresh: () => void
   setTab: (tab: Tab) => void
+  setMediaFilter: (kind: MediaKind | null) => void
 }
 
 export function useWall({ baseUrl = '/api' }: UseWallOptions = {}): WallController {
@@ -88,5 +89,6 @@ export function useWall({ baseUrl = '/api' }: UseWallOptions = {}): WallControll
     ),
     refresh: useCallback(() => dispatch({ type: 'refresh' }), []),
     setTab: useCallback((tab: Tab) => dispatch({ type: 'tab', tab }), []),
+    setMediaFilter: useCallback((kind: MediaKind | null) => dispatch({ type: 'mediaFilter', kind }), []),
   }
 }

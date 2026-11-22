@@ -136,3 +136,14 @@ Append-only. One dated entry per change; a changed mind is a new entry that mark
 - Pre-push hooks ran the full test suite on both pushes: all green.
 - ULTIMATE.md `main` pushed `127540f..21ddc27` to its own origin.
 - Read-back via `git ls-remote origin` matched local heads on all three refs. DOCS.md Active updated: the "no remote / nothing pushed" line is now stale.
+
+## 2026-11-22 — media-kind filter (image / video / link / PDF)
+
+- Owner directive: "fix the image video link pdf filter.... make sure it all updatew". Root cause: no media-kind filter existed anywhere — only All/Today/Done tabs; the composer's Image/Video/Link/PDF buttons only set the type of a new reminder. "Fix" meant build the missing filter.
+- Decision: a second filter dimension next to the tabs — one All/Image/Video/Link/PDF chip row. Selecting a kind narrows cards and tab counts; selecting a tab narrows the per-kind chip counts. Both surfaces share one `@wall/ui` `MediaFilterRow`; hosts stay dumb.
+- RED first: `packages/app/src/state.test.ts` media-filter suite failed 5/18 (`mediaCounts is not a function`, `Cannot read properties of undefined (reading 'tasks')`). Root-cause fix in `state.ts`: `WallState.mediaFilter`, `mediaFilter` action, `inTab`/`inMedia` predicates, combined `visibleTasks`, filtered `tabCounts`, new `mediaCounts`. GREEN 18/18.
+- Wiring: exported `mediaCounts` from `@wall/app`, added `setMediaFilter` to `WallController`, exported `MediaFilterRow` from `@wall/ui`, wired both Next and Expo hosts.
+- Full gate: `pnpm turbo run check-types test build` exit 0 (12/12); `pnpm lint` exit 0 — only the benign generated `apps/next/next-env.d.ts` warning.
+- Stale-layer diagnoses: first CDP run served an old Next bundle (`media filter row rendered` FAIL + null `textContent`); killed PIDs 92961/93006, restarted `next start` (PID 94278) and disabled CDP cache with `?t=` cache-busting. Expo `dist` already carried the row. Two verifier expectations were wrong, not the product: chips reflect the active tab (`today`); `net::ERR_ABORTED` is navigation noise.
+- Final CDP 40/40 on Next 3000 and 40/40 on Expo static 3001: All 12 / Today 5 / Done 1; chips Image 3 / Video 1 / Link 6 / PDF 1; Image All 3/Today 1/Done 0, Video 1/1/0, Link 6/2/1, PDF 1/0/0; Image+Today composes 1 card; filtered mutation moved Done to 2 then restored; mobile 430px no overflow; clean console. DB left pristine (12/5/1).
+- Visual proof: `wall-filter-next-before.png` (All 12, `All` underlined) and `wall-filter-next-after-pdf.png` (All 1/Today 0/Done 0, `PDF` underlined, one PDF card) in the temp capture dir, plus Expo and mobile captures. Native visual proof still impossible here (no iOS simulator); shared UI proven through both web surfaces. Publishing needs owner yes; nothing pushed for this change.

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { dayKey, type Task } from '@wall/db/domain'
 
-import { initialState, tabCounts, visibleTasks, wallReducer } from './state'
+import { initialState, mediaCounts, tabCounts, visibleTasks, wallReducer } from './state'
 
 const today = dayKey(new Date())
 
@@ -86,5 +86,74 @@ describe('visibleTasks', () => {
 
   it('counts each tab', () => {
     expect(tabCounts(state)).toEqual({ all: 3, today: 1, done: 1 })
+  })
+})
+
+describe('media filter', () => {
+  const state = wallReducer(initialState, {
+    type: 'hydrate',
+    tasks: [
+      task('img', { dueAt: today, media: { kind: 'image', uri: 'img', alt: 'img' } }),
+      task('vid', { media: { kind: 'video', uri: 'vid', label: 'vid' } }),
+      task('lnk', {
+        status: 'done',
+        media: { kind: 'link', url: 'lnk', domain: 'lnk', title: 'lnk', description: 'lnk' },
+      }),
+      task('pdf', { media: { kind: 'pdf', uri: 'pdf', title: 'pdf', pages: 1 } }),
+      task('txt'),
+    ],
+  })
+
+  it('stores the media filter immutably', () => {
+    const filtered = wallReducer(state, { type: 'mediaFilter', kind: 'pdf' })
+    expect(filtered.mediaFilter).toBe('pdf')
+    expect(state.mediaFilter).toBe(null)
+  })
+
+  it('filters visible tasks by media kind', () => {
+    for (const [kind, id] of [
+      ['image', 'img'],
+      ['video', 'vid'],
+      ['link', 'lnk'],
+      ['pdf', 'pdf'],
+    ] as const) {
+      const filtered = wallReducer(state, { type: 'mediaFilter', kind })
+      expect(visibleTasks(filtered).map((t) => t.id)).toEqual([id])
+    }
+    expect(visibleTasks(state).map((t) => t.id)).toEqual(['img', 'vid', 'lnk', 'pdf', 'txt'])
+  })
+
+  it('combines the media filter with the tab filter', () => {
+    const imageToday = wallReducer(
+      wallReducer(state, { type: 'mediaFilter', kind: 'image' }),
+      { type: 'tab', tab: 'today' },
+    )
+    expect(visibleTasks(imageToday).map((t) => t.id)).toEqual(['img'])
+
+    const linkDone = wallReducer(
+      wallReducer(state, { type: 'mediaFilter', kind: 'link' }),
+      { type: 'tab', tab: 'done' },
+    )
+    expect(visibleTasks(linkDone).map((t) => t.id)).toEqual(['lnk'])
+
+    const pdfDone = wallReducer(
+      wallReducer(state, { type: 'mediaFilter', kind: 'pdf' }),
+      { type: 'tab', tab: 'done' },
+    )
+    expect(visibleTasks(pdfDone)).toEqual([])
+  })
+
+  it('updates tab counts within the active media filter', () => {
+    expect(tabCounts(state)).toEqual({ all: 5, today: 1, done: 1 })
+    const image = wallReducer(state, { type: 'mediaFilter', kind: 'image' })
+    expect(tabCounts(image)).toEqual({ all: 1, today: 1, done: 0 })
+    const link = wallReducer(state, { type: 'mediaFilter', kind: 'link' })
+    expect(tabCounts(link)).toEqual({ all: 1, today: 0, done: 1 })
+  })
+
+  it('counts each media kind within the active tab', () => {
+    expect(mediaCounts(state)).toEqual({ all: 5, image: 1, video: 1, link: 1, pdf: 1 })
+    const todayTab = wallReducer(state, { type: 'tab', tab: 'today' })
+    expect(mediaCounts(todayTab)).toEqual({ all: 1, image: 1, video: 0, link: 0, pdf: 0 })
   })
 })
