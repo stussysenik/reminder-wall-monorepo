@@ -128,3 +128,11 @@ Append-only. One dated entry per change; a changed mind is a new entry that mark
 - Reseed pitfall sharpened: deleting `data/wall.db` orphans the libSQL handle in BOTH the standalone API and the running Next server. After three reseeds `localhost:3000/api/tasks` still served 13 stale tasks while the standalone API served 12. Restarting `next start` fixed it — final screenshots show All 12 / Today 5 / Done 1.
 - Early blank image previews were capture timing, not a defect: Chrome reports `naturalWidth: 1200` and `fetch 200` for all Unsplash URLs. Settled captures: `wall-task11-next-curated.png`, `-today.png`, `-done.png`, `-mobile-settled.png` in the temp capture dir.
 - Native visual proof remains impossible here (no iOS simulator); shared UI is proven through Next production and Expo web static export. Publishing needs owner yes; nothing pushed.
+
+## 2026-11-22 — publish to remote
+
+- Owner directive: "start the server and push everything to remote". Servers were already up and healthy (Next 3000, Expo static 3001, API 8787, Chrome CDP 9222).
+- Monorepo had no remote; created private `stussysenik/reminder-wall-monorepo` (matches the owner's private-repo pattern) with default branch `main`, added `origin`, pushed both `main` (`e1cf703`) and `feat/cross-platform-wall` (`9a6d73f`).
+- Pre-push hooks ran the full test suite on both pushes: all green.
+- ULTIMATE.md `main` pushed `127540f..21ddc27` to its own origin.
+- Read-back via `git ls-remote origin` matched local heads on all three refs. DOCS.md Active updated: the "no remote / nothing pushed" line is now stale.

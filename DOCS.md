@@ -7,7 +7,7 @@
 - Plan: `tasks/plan.md`. Ledger: this file's `## Tasks` section (single ledger per the house mandate).
 - Local `file:` libSQL DB by default; remote Turso only when env vars are present.
 - No iOS simulator on this machine — verify shared UI through the Next.js app and name the native gap.
-- No remote configured; nothing pushed. Publishing needs owner yes.
+- Remote `origin` = `github.com/stussysenik/reminder-wall-monorepo` (private), default branch `main`; both `main` and `feat/cross-platform-wall` pushed and read back. ULTIMATE.md `main` pushed to its own origin.
 
 ## Tasks
 
