@@ -1,4 +1,10 @@
-import { createFont, createTamagui, createTokens, isWeb } from 'tamagui'
+import { Platform } from 'react-native'
+import { createFont, createTamagui, createTokens } from 'tamagui'
+
+// One home for the web font stack: Expo web has no react-native-web global CSS,
+// so the app root inherits this; Tamagui's own --f-family var stays empty on web.
+export const webFontFamily =
+  '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'
 
 // Light is the base surface; colour marks state only.
 const color = {
@@ -19,9 +25,8 @@ const space = { 1: 4, 2: 8, 3: 12, 4: 16, 5: 24, xs: 4, sm: 8, md: 12, lg: 16, x
 const radius = { 1: 2, 2: 6, 3: 12, sm: 2, md: 6, lg: 12, pill: 999 } as const
 
 const font = createFont({
-  family: isWeb
-    ? '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'
-    : 'System',
+  // Runtime OS, not tamagui's build-time isWeb — Expo web exports evaluate the config with isWeb false.
+  family: Platform.OS === 'web' ? webFontFamily : 'System',
   size: { 1: 12, 2: 14, 3: 15, 4: 20 },
   lineHeight: { 1: 16, 2: 20, 3: 22, 4: 28 },
   weight: { 1: '400', 2: '600' },

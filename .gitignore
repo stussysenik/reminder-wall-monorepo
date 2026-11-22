@@ -8,5 +8,10 @@ dist
 data/*.db
 data/*.db-*
 .expo
+web-build
+expo-env.d.ts
+.metro-health-check*
+/apps/expo/ios
+/apps/expo/android
 coverage
 .DS_Store
