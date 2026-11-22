@@ -17,7 +17,10 @@ export interface MediaFilterRowProps {
 
 export function MediaFilterRow({ filter, counts, onSelect }: MediaFilterRowProps) {
   return (
-    <XStack gap="$3" flexWrap="wrap" testID="media-filter-row">
+    <XStack gap="$3" flexWrap="wrap" alignItems="center" testID="media-filter-row">
+      <Text fontSize={11} fontWeight="700" color="$muted" testID="filter-label">
+        Filter
+      </Text>
       {kinds.map(({ key, label }) => {
         const active = (filter ?? 'all') === key
         return (

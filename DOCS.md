@@ -29,3 +29,4 @@
 - [x] 2026-11-22 — Checkpoint: Production interactivity green (CDP 32/32 web + 32/32 Expo static)
 - [x] 2026-11-22 — Task 12: media-kind filter with composed tab and chip counts
 - [x] 2026-11-22 — Checkpoint: Media filter green (CDP 40/40 web + 40/40 Expo static)
+- [x] 2026-11-22 — Checkpoint: Filter labels green (CDP 43/43 web + 43/43 Expo static)

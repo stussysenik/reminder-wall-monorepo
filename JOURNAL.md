@@ -147,3 +147,19 @@ Append-only. One dated entry per change; a changed mind is a new entry that mark
 - Stale-layer diagnoses: first CDP run served an old Next bundle (`media filter row rendered` FAIL + null `textContent`); killed PIDs 92961/93006, restarted `next start` (PID 94278) and disabled CDP cache with `?t=` cache-busting. Expo `dist` already carried the row. Two verifier expectations were wrong, not the product: chips reflect the active tab (`today`); `net::ERR_ABORTED` is navigation noise.
 - Final CDP 40/40 on Next 3000 and 40/40 on Expo static 3001: All 12 / Today 5 / Done 1; chips Image 3 / Video 1 / Link 6 / PDF 1; Image All 3/Today 1/Done 0, Video 1/1/0, Link 6/2/1, PDF 1/0/0; Image+Today composes 1 card; filtered mutation moved Done to 2 then restored; mobile 430px no overflow; clean console. DB left pristine (12/5/1).
 - Visual proof: `wall-filter-next-before.png` (All 12, `All` underlined) and `wall-filter-next-after-pdf.png` (All 1/Today 0/Done 0, `PDF` underlined, one PDF card) in the temp capture dir, plus Expo and mobile captures. Native visual proof still impossible here (no iOS simulator); shared UI proven through both web surfaces. Publishing needs owner yes; nothing pushed for this change.
+
+## 2026-11-22 — publish media filter
+
+- Supersedes the "nothing pushed for this change" line in the media-kind filter entry above — owner gave explicit yes this turn ("yes yes and start the server").
+- Pushed `feat/cross-platform-wall` `38fcd87..8500e1a`; `git ls-remote origin` read back `8500e1a`, identical to local HEAD. `main` unchanged at `e1cf703`. Pre-push hook ran the full suite — app 18/18, API 5/5, DB 6/6 — all green.
+- Servers already live, no restart needed: Next 3000 serves fresh `media-filter-row` markup (200), Expo static 3001 (200), standalone API 8787 `/tasks` (200, 12 tasks), Chrome CDP 9222 (200). The `:8787/` 404 is the bare API root, not a route; `/tasks` is the contract.
+
+## 2026-11-22 — label composer vs filter rows
+
+- Report: "the filtering is still not working... it doesn't limit the feed to the filtered group". Real-screen capture showed the composer's Link chip selected while the filter row stayed on All — the feed correctly showed every card. Root cause was UI ambiguity, not filter logic: `kind-*` chips set the type of a NEW reminder; `media-*` chips in `MediaFilterRow` do the filtering.
+- Decision: label both rows. `packages/ui/src/media-filter-row.tsx` adds "Filter" (`testID="filter-label"`); both `apps/next/app/composer.tsx` and `apps/expo/src/composer.tsx` add "Attach" (`testID="attach-label"`). Composer picker kept; no behavior change to either control.
+- Verifier hardened: CDP asserts both labels, and asserts clicking `kind-link` does NOT narrow the feed. Counts derive from the API, not a hardcoded 12 — the live DB now has 13 tasks including the owner-added `i need to wash dishes` (source `you`), which previously produced three false FAILs.
+- Gate: `pnpm turbo run check-types test build` exit 0 (12/12); `pnpm lint` exit 0 — only the benign generated `apps/next/next-env.d.ts` warning. Re-run fresh in the closing turn with the same result.
+- CDP 43/43 on Next 3000 and 43/43 on Expo static 3001, re-run fresh in the closing turn; all four servers 200 (Next, Expo static, API, Chrome CDP).
+- Visual proof web-only: `wall-filter-next-before.png` (All 13) and `wall-filter-next-after-pdf.png` (Filter PDF 1 selected, one PDF card) in the temp capture dir. Native visual proof still impossible here (no iOS simulator); shared UI proven through both web surfaces.
+- Publishing needs a fresh owner yes — the prior yes applied only to `8500e1a`. This change is committed locally but NOT pushed.

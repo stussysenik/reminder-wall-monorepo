@@ -55,7 +55,10 @@ export function Composer({ onAdd, saving }: ComposerProps) {
             fontSize="$2"
             color="$text"
           />
-          <XStack gap="$2" flexWrap="wrap">
+          <XStack gap="$2" flexWrap="wrap" alignItems="center">
+            <Text fontSize={11} fontWeight="600" color="$muted" testID="attach-label">
+              Attach
+            </Text>
             {kinds.map((item) => (
               <Button
                 key={item.value}
