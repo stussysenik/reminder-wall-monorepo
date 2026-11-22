@@ -19,3 +19,10 @@ Append-only. One dated entry per change; a changed mind is a new entry that mark
 - Context7 confirmed `hono/vercel` is deprecated for removal in Hono v5 — use `@hono/vercel`. `handle(app)` returns a Web-standard Request→Response function, so it drops into a Next.js catch-all route.
 - Web fetches same-origin `/api/tasks`; Expo fetches the standalone Hono base URL from config. Mobile keeps no native SQLite driver.
 - Plan renumbered 9 → 10 tasks; new Task 4 is the Hono API with a `curl` smoke test before any UI work.
+
+## 2026-11-22 — Task 1 monorepo scaffold
+
+- Root `package.json`, `pnpm-workspace.yaml` (`apps/*`, `packages/*`), `turbo.json` (Turbo 2 `tasks` schema), `tsconfig.base.json`, `.gitignore` written.
+- Pinned TypeScript `~6.0.3` to match working v1; current latest is 7.0.2, not adopted.
+- Gates: `pnpm install` exit 0 (39 packages); `pnpm turbo run check-types` exit 0 (no packages define the task yet — expected at scaffold stage).
+- Greenfield git on `main`; docs commit `e1cf703`; working branch `feat/cross-platform-wall`. Nothing pushed.

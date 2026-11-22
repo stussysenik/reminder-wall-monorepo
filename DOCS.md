@@ -11,7 +11,7 @@
 
 ## Tasks
 
-- [ ] 2026-11-22 — Task 1: monorepo scaffold (pnpm workspace, turbo.json, tsconfig base)
+- [x] 2026-11-22 — Task 1: monorepo scaffold (pnpm workspace, turbo.json, tsconfig base)
 - [ ] 2026-11-22 — Task 2: Tamagui tokens in packages/config
 - [ ] 2026-11-22 — Task 3: Drizzle schema, libSQL client, seed in packages/db
 - [ ] 2026-11-22 — Task 4: Hono API in apps/api with /tasks contract and standalone serve

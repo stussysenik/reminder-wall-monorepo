@@ -1,0 +1,21 @@
+{
+  "name": "reminder-wall-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@12.18.0",
+  "scripts": {
+    "build": "turbo run build",
+    "check-types": "turbo run check-types",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "dev": "turbo run dev",
+    "db:seed": "pnpm --filter @wall/db db:seed",
+    "api:dev": "pnpm --filter @wall/api dev",
+    "web:dev": "pnpm --filter @wall/next dev"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.13",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.1"
+  }
+}
