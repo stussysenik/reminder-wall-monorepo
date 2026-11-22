@@ -23,4 +23,5 @@
 - [x] 2026-11-22 — Task 8: Expo shell with Metro monorepo config and shared Card
 - [x] 2026-11-22 — Task 9: live wall on Expo via the Hono contract
 - [x] 2026-11-22 — Checkpoint: Cross-platform parity (shared UI + shared contract)
-- [ ] 2026-11-22 — Task 10: records, final gates, atomic commits
+- [x] 2026-11-22 — Task 10: records, final gates, atomic commits
+- [x] 2026-11-22 — Checkpoint: Complete (evidence on disk, ready for owner review)

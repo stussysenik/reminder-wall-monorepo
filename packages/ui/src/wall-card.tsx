@@ -1,6 +1,6 @@
 import { isToday, type Media, type Status, type Task } from '@wall/db/domain'
 import type { ReactNode } from 'react'
-import { Button, Separator, Text, View, XStack, YStack } from 'tamagui'
+import { Button, Separator, Text, View, XStack } from 'tamagui'
 
 import { MediaView } from './media-view'
 

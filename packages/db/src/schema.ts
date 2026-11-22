@@ -1,6 +1,6 @@
 import { sqliteTable, text } from 'drizzle-orm/sqlite-core'
 
-import type { Media, Status, Task } from './domain'
+import type { Media, Task } from './domain'
 
 export const tasks = sqliteTable('tasks', {
   id: text('id').primaryKey(),

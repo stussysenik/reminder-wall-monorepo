@@ -6,7 +6,7 @@
   "scripts": {
     "build": "turbo run build",
     "check-types": "turbo run check-types",
-    "lint": "turbo run lint",
+    "lint": "oxlint apps packages",
     "test": "turbo run test",
     "dev": "turbo run dev",
     "db:seed": "pnpm --filter @wall/db db:seed",
@@ -14,6 +14,7 @@
     "web:dev": "pnpm --filter @wall/next dev"
   },
   "devDependencies": {
+    "oxlint": "^1.94.0",
     "turbo": "^2.11.13",
     "typescript": "~6.0.3",
     "vitest": "^5.1.1"
